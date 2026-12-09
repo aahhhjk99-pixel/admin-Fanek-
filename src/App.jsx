@@ -83,12 +83,15 @@ export default function App() {
     const { data } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
     setProfile(data || null);
     if (data?.role === 'admin') {
-      const { data: perms } = await supabase
+      const { data: perms, error: permissionsError } = await supabase
         .from('admin_permissions')
         .select('permissions,is_super_admin')
         .eq('user_id', user.id)
         .maybeSingle();
-      setPermissions(perms || null);
+      // في قاعدة FANEK المشتركة، دور admin النشط هو مصدر الصلاحيات إذا لم يوجد جدول لوحة منفصل.
+      setPermissions(permissionsError?.code === 'PGRST205'
+        ? { permissions: [], is_super_admin: true }
+        : perms || null);
     } else {
       setPermissions(null);
     }
