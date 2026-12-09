@@ -15,10 +15,11 @@ npm run dev
 
 للبناء: `npm run build`.
 
-## 2. إعداد قاعدة البيانات (مرة واحدة)
+## 2. الاتصال بقاعدة تطبيق FANEK
 
-1. أنشئ حسابك من Authentication ثم شغّل `database/OWNER_BOOTSTRAP.sql` بعد وضع UUID حسابك لتصبح المالك الأساسي.
-2. شغّل `database/EXTRA_FUNCTIONS.sql` (عمود must_change_password، دالة تغيير كلمة المرور، دالة إيقاف/تفعيل الحسابات مع تسجيل التدقيق).
+تستخدم لوحة الإدارة مشروع Supabase نفسه الذي يستخدمه تطبيق FANEK: `ehrkdqsfelynlqlbmfhq`. سجّل الدخول ببيانات حساب الإدارة الموجود في التطبيق؛ لا تنشئ حساباً جديداً ولا تشغّل `database/OWNER_BOOTSTRAP.sql` على قاعدة البيانات المشتركة، لأنه يغيّر دور الحساب وصلاحياته في المشروع كله. تقبل اللوحة فقط حساباً موجوداً في `public.profiles` بدور `admin` وحالة `active`.
+
+يستخدم التطبيق جدول `admin_permissions` إن كان موجوداً. عند غيابه، تعتمد صلاحية عرض صفحات الإدارة على دور `admin` النشط الموجود في قاعدة التطبيق. ميزات الموظفين والصلاحيات الدقيقة تتطلب الجدول ودوال الإدارة الإضافية.
 
 ## 3. إنشاء حسابات الموظفين من الموقع
 
@@ -26,7 +27,7 @@ npm run dev
 
 ```bash
 supabase login
-supabase link --project-ref pwszxdujmpolnxyoquls
+supabase link --project-ref ehrkdqsfelynlqlbmfhq
 supabase functions deploy create-staff-user
 ```
 
